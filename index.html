@@ -21,7 +21,29 @@
         --faint: #d9d9d9;
         --paper: #fbfbfa;
         --panel: rgba(255, 255, 255, 0.72);
+        --panel-hover: #fff;
         --accent: #111;
+        --steam: #c9c9c7;
+        --sky: transparent;
+        --star: transparent;
+        --skyline: transparent;
+        --window-glow: transparent;
+      }
+
+      :root[data-theme="night"] {
+        color-scheme: dark;
+        --ink: #e8e6e3;
+        --muted: #9a9590;
+        --faint: #2a2830;
+        --paper: #0f0e14;
+        --panel: rgba(26, 24, 32, 0.82);
+        --panel-hover: rgba(36, 34, 44, 0.92);
+        --accent: #c8b8ff;
+        --steam: #4a4658;
+        --sky: #0f0e14;
+        --star: rgba(255, 255, 255, 0.75);
+        --skyline: #1a1822;
+        --window-glow: rgba(255, 210, 120, 0.55);
       }
 
       * {
@@ -48,6 +70,9 @@
           Arial,
           sans-serif;
         font-feature-settings: "kern";
+        transition:
+          background 400ms ease,
+          color 400ms ease;
       }
 
       main {
@@ -61,6 +86,80 @@
         -webkit-tap-highlight-color: transparent;
       }
 
+      .sky {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          var(--sky) 0%,
+          var(--paper) 72%
+        );
+        transition: background 400ms ease;
+      }
+
+      .stars {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 400ms ease;
+        background-image:
+          radial-gradient(1px 1px at 12% 18%, var(--star) 50%, transparent 100%),
+          radial-gradient(1px 1px at 28% 32%, var(--star) 50%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 44% 12%, var(--star) 50%, transparent 100%),
+          radial-gradient(1px 1px at 62% 24%, var(--star) 50%, transparent 100%),
+          radial-gradient(1px 1px at 78% 16%, var(--star) 50%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 88% 28%, var(--star) 50%, transparent 100%),
+          radial-gradient(1px 1px at 18% 8%, var(--star) 50%, transparent 100%),
+          radial-gradient(1px 1px at 52% 6%, var(--star) 50%, transparent 100%),
+          radial-gradient(1px 1px at 72% 10%, var(--star) 50%, transparent 100%),
+          radial-gradient(1px 1px at 36% 22%, var(--star) 50%, transparent 100%);
+      }
+
+      :root[data-theme="night"] .stars {
+        opacity: 1;
+      }
+
+      .skyline {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 18vh;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 400ms ease;
+        background:
+          linear-gradient(var(--skyline) 0 0) 4% 100% / 8% 42% no-repeat,
+          linear-gradient(var(--skyline) 0 0) 14% 100% / 6% 58% no-repeat,
+          linear-gradient(var(--skyline) 0 0) 24% 100% / 10% 48% no-repeat,
+          linear-gradient(var(--skyline) 0 0) 38% 100% / 7% 65% no-repeat,
+          linear-gradient(var(--skyline) 0 0) 50% 100% / 9% 52% no-repeat,
+          linear-gradient(var(--skyline) 0 0) 64% 100% / 8% 70% no-repeat,
+          linear-gradient(var(--skyline) 0 0) 76% 100% / 11% 44% no-repeat,
+          linear-gradient(var(--skyline) 0 0) 90% 100% / 7% 56% no-repeat;
+      }
+
+      .skyline::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 6% 72%, var(--window-glow) 0 1.5px, transparent 2px),
+          radial-gradient(circle at 16% 58%, var(--window-glow) 0 1.5px, transparent 2px),
+          radial-gradient(circle at 27% 68%, var(--window-glow) 0 1.5px, transparent 2px),
+          radial-gradient(circle at 40% 52%, var(--window-glow) 0 1.5px, transparent 2px),
+          radial-gradient(circle at 52% 62%, var(--window-glow) 0 1.5px, transparent 2px),
+          radial-gradient(circle at 66% 48%, var(--window-glow) 0 1.5px, transparent 2px),
+          radial-gradient(circle at 78% 58%, var(--window-glow) 0 1.5px, transparent 2px),
+          radial-gradient(circle at 92% 66%, var(--window-glow) 0 1.5px, transparent 2px);
+        opacity: 0.7;
+      }
+
+      :root[data-theme="night"] .skyline {
+        opacity: 1;
+      }
+
       .hero {
         position: absolute;
         inset: 0;
@@ -71,6 +170,7 @@
         text-align: center;
         transition: opacity 600ms ease;
         pointer-events: none;
+        z-index: 2;
       }
 
       .hero.dispatched {
@@ -107,7 +207,7 @@
       .train {
         position: fixed;
         left: 0;
-        z-index: 1;
+        z-index: 3;
         font-size: clamp(38px, 6vw, 56px);
         line-height: 1;
         pointer-events: none;
@@ -126,19 +226,24 @@
 
       .steam {
         position: fixed;
-        z-index: 0;
-        color: #c9c9c7;
+        z-index: 1;
+        color: var(--steam);
         font-size: 18px;
         pointer-events: none;
         animation: puff 1400ms ease-out forwards;
         will-change: transform, opacity;
       }
 
-      .mute-toggle {
+      .controls {
         position: fixed;
         top: 16px;
         right: 16px;
         z-index: 10;
+        display: flex;
+        gap: 8px;
+      }
+
+      .icon-toggle {
         display: inline-flex;
         width: 38px;
         height: 38px;
@@ -157,13 +262,13 @@
           transform 150ms ease;
       }
 
-      .mute-toggle:hover {
-        background: #fff;
-        border-color: #b8b8b8;
+      .icon-toggle:hover {
+        background: var(--panel-hover);
+        border-color: var(--muted);
         transform: translateY(-1px);
       }
 
-      .mute-toggle:focus-visible {
+      .icon-toggle:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 3px;
       }
@@ -263,9 +368,23 @@
         }
       }
     </style>
+    <script>
+      (function () {
+        const stored = localStorage.getItem("wtc:theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = stored === "day" || stored === "night" ? stored : prefersDark ? "night" : "day";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "night" ? "#0f0e14" : "#ffffff";
+      })();
+    </script>
   </head>
   <body>
     <main id="dispatcher">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="stars" aria-hidden="true"></div>
+      <div class="skyline" aria-hidden="true"></div>
+
       <div class="hero" id="hero">
         <div class="hero-inner">
           <span class="train-emoji" role="img" aria-label="train">🚂</span>
@@ -273,15 +392,26 @@
         </div>
       </div>
 
-      <button
-        class="mute-toggle"
-        id="mute"
-        type="button"
-        aria-label="Mute"
-        aria-pressed="false"
-      >
-        🔊
-      </button>
+      <div class="controls">
+        <button
+          class="icon-toggle"
+          id="theme"
+          type="button"
+          aria-label="Switch to night mode"
+          aria-pressed="false"
+        >
+          ☀️
+        </button>
+        <button
+          class="icon-toggle"
+          id="mute"
+          type="button"
+          aria-label="Mute"
+          aria-pressed="false"
+        >
+          🔊
+        </button>
+      </div>
 
       <div class="counter" id="counter" aria-live="polite">0 trains dispatched</div>
     </main>
@@ -297,8 +427,10 @@
 
       const dispatcher = document.querySelector("#dispatcher");
       const hero = document.querySelector("#hero");
+      const themeButton = document.querySelector("#theme");
       const muteButton = document.querySelector("#mute");
       const counter = document.querySelector("#counter");
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
       const choo = new Audio("./public/choo-choo.mp3");
       choo.preload = "auto";
 
@@ -308,9 +440,32 @@
       let lastLane = -1;
       let lastDirection = "rtl";
       let muted = localStorage.getItem("wtc:muted") === "1";
+      let theme = document.documentElement.dataset.theme;
 
       function pick(items) {
         return items[Math.floor(Math.random() * items.length)];
+      }
+
+      function syncThemeButton() {
+        const isNight = theme === "night";
+        themeButton.textContent = isNight ? "🌙" : "☀️";
+        themeButton.setAttribute(
+          "aria-label",
+          isNight ? "Switch to day mode" : "Switch to night mode",
+        );
+        themeButton.setAttribute("aria-pressed", String(isNight));
+      }
+
+      function setTheme(nextTheme) {
+        theme = nextTheme;
+        document.documentElement.dataset.theme = theme;
+        themeColorMeta.content = theme === "night" ? "#0f0e14" : "#ffffff";
+        localStorage.setItem("wtc:theme", theme);
+        syncThemeButton();
+      }
+
+      function toggleTheme() {
+        setTheme(theme === "night" ? "day" : "night");
       }
 
       function syncMuteButton() {
@@ -398,6 +553,10 @@
       }
 
       dispatcher.addEventListener("click", dispatchTrain);
+      themeButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleTheme();
+      });
       muteButton.addEventListener("click", (event) => {
         event.stopPropagation();
         muted = !muted;
@@ -411,9 +570,12 @@
         } else if (event.key === "m" || event.key === "M") {
           muted = !muted;
           syncMuteButton();
+        } else if (event.key === "n" || event.key === "N") {
+          toggleTheme();
         }
       });
 
+      syncThemeButton();
       syncMuteButton();
       updateCounter();
     </script>
